@@ -258,7 +258,7 @@ class VideoVisualizer:
             else:
                 conflict_markers.set_offsets(np.empty((0, 2)))
             
-            # Update info box
+   
             progress = (current_time - start_time) / (end_time - start_time) * 100
             info_text = (f"Time: {current_time:.1f}s / {end_time:.1f}s\n"
                         f"Progress: {progress:.0f}%\n"
@@ -393,3 +393,213 @@ class VideoVisualizer:
         plt.savefig(filepath, dpi=150, bbox_inches='tight')
         print(f"✓ Saved heatmap: {filepath}")
         plt.close()
+    def create_3d_video(self,
+                       primary_mission: Mission,
+                       existing_missions: List[Mission],
+                       conflicts: List[Conflict],
+                       filename: str = "mission_3d.mp4",
+                       duration: int = 15,
+                       fps: int = 30):
+        """
+        Create 4D visualization: 3D space (X, Y, Z) + Time
+        This is the EXTRA CREDIT requirement!
+        """
+        print(f"\n🎬 Creating 4D visualization (3D + Time): {filename}")
+        print(f"   Duration: {duration}s @ {fps} FPS")
+        
+        from mpl_toolkits.mplot3d import Axes3D
+        
+        fig = plt.figure(figsize=(16, 12))
+        ax = fig.add_subplot(111, projection='3d')
+        
+        # Setup
+        all_missions = [primary_mission] + existing_missions
+        simulators = [TrajectorySimulator(m) for m in all_missions]
+        
+        # Time range
+        start_time = min(m.start_time for m in all_missions)
+        end_time = max(m.end_time for m in all_missions)
+        total_frames = duration * fps
+        time_step = (end_time - start_time) / total_frames
+        
+        # Pre-draw full 3D paths (faded)
+        for i, (mission, sim) in enumerate(zip(all_missions, simulators)):
+            _, positions = sim.generate_trajectory(time_step=0.1, use_3d=True)
+            color = self.colors['primary'] if i == 0 else self.colors['existing'][i % len(self.colors['existing'])]
+            ax.plot(positions[:, 0], positions[:, 1], positions[:, 2],
+                   color=color, linewidth=1, alpha=0.2, linestyle=':')
+            
+            # Draw waypoints
+            for wp in mission.waypoints:
+                marker = 'o' if i == 0 else 's'
+                ax.scatter(wp.x, wp.y, wp.z, color=color, s=100, alpha=0.4, marker=marker)
+        
+        # Set axis limits
+        all_positions = []
+        for sim in simulators:
+            _, positions = sim.generate_trajectory(use_3d=True)
+            all_positions.extend(positions)
+        
+        all_positions = np.array(all_positions)
+        margin = 20
+        ax.set_xlim(all_positions[:, 0].min() - margin, all_positions[:, 0].max() + margin)
+        ax.set_ylim(all_positions[:, 1].min() - margin, all_positions[:, 1].max() + margin)
+        ax.set_zlim(all_positions[:, 2].min() - margin, all_positions[:, 2].max() + margin)
+        
+        ax.set_xlabel('X Position (m)', fontsize=12, fontweight='bold')
+        ax.set_ylabel('Y Position (m)', fontsize=12, fontweight='bold')
+        ax.set_zlabel('Altitude (m)', fontsize=12, fontweight='bold')
+        ax.set_title('4D Visualization: 3D Space + Time\n(Extra Credit)', 
+                    fontsize=14, fontweight='bold')
+        
+        # Initialize animated elements
+        drone_markers = []
+        drone_trails = []
+        
+        for i, mission in enumerate(all_missions):
+            color = self.colors['primary'] if i == 0 else self.colors['existing'][i % len(self.colors['existing'])]
+            
+            # Drone marker (3D)
+            marker = ax.scatter([], [], [], color=color, s=300, marker='o', 
+                               edgecolors='white', linewidths=2, alpha=1.0)
+            drone_markers.append(marker)
+            
+            # Trail (3D line)
+            trail, = ax.plot([], [], [], color=color, linewidth=2.5, alpha=0.7)
+            drone_trails.append(trail)
+        
+        # Conflict markers (3D)
+        conflict_scatter = ax.scatter([], [], [], color=self.colors['conflict'],
+                                     s=500, alpha=0.6, marker='x', linewidths=3)
+        
+        # Info box (2D overlay)
+        info_text = ax.text2D(0.02, 0.98, '', transform=ax.transAxes,
+                             fontsize=11, verticalalignment='top',
+                             bbox=dict(boxstyle='round', facecolor='white', 
+                                     alpha=0.9, edgecolor='gray'),
+                             family='monospace')
+        
+        # Status box
+        status_text = ax.text2D(0.98, 0.98, '', transform=ax.transAxes,
+                               fontsize=12, verticalalignment='top',
+                               horizontalalignment='right',
+                               bbox=dict(boxstyle='round', facecolor='white', alpha=0.9),
+                               fontweight='bold')
+        
+        # Trail storage
+        trail_data = [[] for _ in all_missions]
+        trail_length = 80
+        
+        # Camera rotation
+        elevation = 20
+        azimuth_start = 45
+        
+        def init():
+            for marker, trail in zip(drone_markers, drone_trails):
+                marker._offsets3d = ([], [], [])
+                trail.set_data([], [])
+                trail.set_3d_properties([])
+            conflict_scatter._offsets3d = ([], [], [])
+            info_text.set_text('')
+            status_text.set_text('')
+            return drone_markers + drone_trails + [conflict_scatter, info_text, status_text]
+        
+        def animate(frame):
+            current_time = start_time + frame * time_step
+            
+            # Rotate camera slowly
+            azimuth = azimuth_start + (frame / total_frames) * 360
+            ax.view_init(elev=elevation, azim=azimuth)
+            
+            active_drones = 0
+            
+            # Update each drone
+            for i, (sim, marker, trail, mission) in enumerate(
+                zip(simulators, drone_markers, drone_trails, all_missions)):
+                
+                if mission.start_time <= current_time <= mission.end_time:
+                    pos = sim.get_position_at_time(current_time, use_3d=True)
+                    active_drones += 1
+                    
+                    # Update marker (3D position)
+                    marker._offsets3d = ([pos[0]], [pos[1]], [pos[2]])
+                    
+                    # Update trail
+                    trail_data[i].append(pos)
+                    if len(trail_data[i]) > trail_length:
+                        trail_data[i] = trail_data[i][-trail_length:]
+                    
+                    if len(trail_data[i]) > 1:
+                        trail_positions = np.array(trail_data[i])
+                        trail.set_data(trail_positions[:, 0], trail_positions[:, 1])
+                        trail.set_3d_properties(trail_positions[:, 2])
+                else:
+                    marker._offsets3d = ([], [], [])
+                    trail.set_data([], [])
+                    trail.set_3d_properties([])
+            
+            # Update conflicts (3D)
+            current_conflicts = [c for c in conflicts 
+                               if abs(c.time - current_time) < 0.5]
+            
+            if current_conflicts:
+                conf_x = [c.location[0] for c in current_conflicts]
+                conf_y = [c.location[1] for c in current_conflicts]
+                conf_z = [c.location[2] for c in current_conflicts]
+                conflict_scatter._offsets3d = (conf_x, conf_y, conf_z)
+            else:
+                conflict_scatter._offsets3d = ([], [], [])
+            
+            # Update info box
+            progress = (current_time - start_time) / (end_time - start_time) * 100
+            
+            # Calculate altitude for primary drone
+            if primary_mission.start_time <= current_time <= primary_mission.end_time:
+                primary_pos = simulators[0].get_position_at_time(current_time, use_3d=True)
+                altitude_info = f"Altitude: {primary_pos[2]:.1f}m\n"
+            else:
+                altitude_info = ""
+            
+            info = (f"Time: {current_time:.1f}s / {end_time:.1f}s\n"
+                   f"Progress: {progress:.0f}%\n"
+                   f"{altitude_info}"
+                   f"Active: {active_drones}/{len(all_missions)}\n"
+                   f"View: {azimuth:.0f}°")
+            info_text.set_text(info)
+            
+            # Update status
+            if current_conflicts:
+                status = f"⚠ CONFLICT\n{len(current_conflicts)} detected"
+                status_text.set_text(status)
+                status_text.get_bbox_patch().set_facecolor(self.colors['conflict'])
+                status_text.set_color('white')
+            else:
+                status = "✓ CLEAR\n3D Separation"
+                status_text.set_text(status)
+                status_text.get_bbox_patch().set_facecolor(self.colors['safe'])
+                status_text.set_color('white')
+            
+            return drone_markers + drone_trails + [conflict_scatter, info_text, status_text]
+        
+        # Create animation
+        anim = FuncAnimation(fig, animate, init_func=init,
+                           frames=total_frames, interval=1000/fps,
+                           blit=False, repeat=True)  # blit=False for 3D
+        
+        # Save
+        filepath = os.path.join(self.output_dir, filename)
+        
+        try:
+            from matplotlib.animation import FFMpegWriter
+            writer = FFMpegWriter(fps=fps, bitrate=4000)
+            anim.save(filepath, writer=writer, dpi=100)
+            print(f"✓ Saved 4D video (3D + Time): {filepath}")
+        except Exception as e:
+            print(f"  ⚠ FFmpeg not available, saving as GIF instead")
+            gif_path = filepath.replace('.mp4', '.gif')
+            writer = PillowWriter(fps=fps)
+            anim.save(gif_path, writer=writer, dpi=80)
+            print(f"✓ Saved 4D GIF: {gif_path}")
+        
+        plt.close()
+        print(f"✓ 4D visualization complete!\n")
