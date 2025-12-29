@@ -1,0 +1,605 @@
+[
+  {
+    "scenario": "collision_course",
+    "primary": {
+      "drone_id": "DRONE_PRIMARY",
+      "waypoints": [
+        {
+          "x": 0,
+          "y": 50,
+          "z": 100
+        },
+        {
+          "x": 100,
+          "y": 50,
+          "z": 100
+        }
+      ],
+      "start_time": 0,
+      "end_time": 20,
+      "total_distance": 100.0
+    },
+    "existing": [
+      {
+        "drone_id": "DRONE_CONFLICT",
+        "waypoints": [
+          {
+            "x": 50,
+            "y": 0,
+            "z": 100
+          },
+          {
+            "x": 50,
+            "y": 100,
+            "z": 100
+          }
+        ],
+        "start_time": 0,
+        "end_time": 20,
+        "total_distance": 100.0
+      }
+    ],
+    "result": {
+      "status": "conflict_detected",
+      "num_conflicts": 9,
+      "conflicts": [
+        {
+          "time": 8.599999999999985,
+          "location": [
+            42.99999999999993,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 9.899494936611767,
+          "severity": 0.010050506338823317
+        },
+        {
+          "time": 8.899999999999984,
+          "location": [
+            44.49999999999992,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 7.7781745930521335,
+          "severity": 0.2221825406947866
+        },
+        {
+          "time": 9.199999999999983,
+          "location": [
+            45.99999999999992,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 5.656854249492491,
+          "severity": 0.4343145750507509
+        },
+        {
+          "time": 9.499999999999982,
+          "location": [
+            47.49999999999991,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 3.5355339059328683,
+          "severity": 0.6464466094067132
+        },
+        {
+          "time": 9.799999999999981,
+          "location": [
+            48.99999999999991,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 1.4142135623732257,
+          "severity": 0.8585786437626775
+        },
+        {
+          "time": 10.499999999999979,
+          "location": [
+            52.49999999999989,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 3.5355339059325868,
+          "severity": 0.6464466094067414
+        },
+        {
+          "time": 10.799999999999978,
+          "location": [
+            53.99999999999989,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 5.65685424949223,
+          "severity": 0.4343145750507771
+        },
+        {
+          "time": 11.099999999999977,
+          "location": [
+            55.499999999999886,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 7.778174593051862,
+          "severity": 0.2221825406948138
+        },
+        {
+          "time": 11.399999999999975,
+          "location": [
+            56.99999999999987,
+            50.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_CONFLICT",
+          "distance": 9.899494936611484,
+          "severity": 0.010050506338851628
+        }
+      ],
+      "summary": "\u26a0 CONFLICT DETECTED for mission DRONE_PRIMARY\nTotal conflicts: 9\nConflicting with 1 other drone(s):\n\n  \u2022 DRONE_CONFLICT: 9 conflict(s) between t=8.6s and t=11.4s\n    Min distance: 1.41m, Max severity: 85.9%"
+    }
+  },
+  {
+    "scenario": "time_separated",
+    "primary": {
+      "drone_id": "DRONE_EARLY",
+      "waypoints": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 100
+        },
+        {
+          "x": 100,
+          "y": 100,
+          "z": 100
+        }
+      ],
+      "start_time": 0,
+      "end_time": 30,
+      "total_distance": 141.4213562373095
+    },
+    "existing": [
+      {
+        "drone_id": "DRONE_LATE",
+        "waypoints": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 100
+          },
+          {
+            "x": 100,
+            "y": 100,
+            "z": 100
+          }
+        ],
+        "start_time": 40,
+        "end_time": 70,
+        "total_distance": 141.4213562373095
+      }
+    ],
+    "result": {
+      "status": "clear",
+      "num_conflicts": 0,
+      "conflicts": [],
+      "summary": "\u2713 Mission DRONE_EARLY is CLEAR for execution. No conflicts detected with 1 existing mission(s)."
+    }
+  },
+  {
+    "scenario": "altitude_separation",
+    "primary": {
+      "drone_id": "DRONE_LOW",
+      "waypoints": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 100
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "z": 100
+        }
+      ],
+      "start_time": 0,
+      "end_time": 20,
+      "total_distance": 100.0
+    },
+    "existing": [
+      {
+        "drone_id": "DRONE_HIGH",
+        "waypoints": [
+          {
+            "x": 0,
+            "y": 0,
+            "z": 150
+          },
+          {
+            "x": 100,
+            "y": 0,
+            "z": 150
+          }
+        ],
+        "start_time": 0,
+        "end_time": 20,
+        "total_distance": 100.0
+      }
+    ],
+    "result": {
+      "status": "clear",
+      "num_conflicts": 0,
+      "conflicts": [],
+      "summary": "\u2713 Mission DRONE_LOW is CLEAR for execution. No conflicts detected with 1 existing mission(s)."
+    }
+  },
+  {
+    "scenario": "multi_drone",
+    "primary": {
+      "drone_id": "DRONE_PRIMARY",
+      "waypoints": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 100
+        },
+        {
+          "x": 50,
+          "y": 50,
+          "z": 100
+        },
+        {
+          "x": 100,
+          "y": 100,
+          "z": 100
+        }
+      ],
+      "start_time": 0,
+      "end_time": 40,
+      "total_distance": 141.4213562373095
+    },
+    "existing": [
+      {
+        "drone_id": "DRONE_A",
+        "waypoints": [
+          {
+            "x": 0,
+            "y": 100,
+            "z": 100
+          },
+          {
+            "x": 100,
+            "y": 0,
+            "z": 100
+          }
+        ],
+        "start_time": 0,
+        "end_time": 40,
+        "total_distance": 141.4213562373095
+      },
+      {
+        "drone_id": "DRONE_B",
+        "waypoints": [
+          {
+            "x": 20,
+            "y": 0,
+            "z": 100
+          },
+          {
+            "x": 20,
+            "y": 100,
+            "z": 100
+          }
+        ],
+        "start_time": 10,
+        "end_time": 50,
+        "total_distance": 100.0
+      },
+      {
+        "drone_id": "DRONE_C",
+        "waypoints": [
+          {
+            "x": 80,
+            "y": 0,
+            "z": 100
+          },
+          {
+            "x": 80,
+            "y": 100,
+            "z": 100
+          }
+        ],
+        "start_time": 5,
+        "end_time": 45,
+        "total_distance": 100.0
+      }
+    ],
+    "result": {
+      "status": "conflict_detected",
+      "num_conflicts": 9,
+      "conflicts": [
+        {
+          "time": 18.099999999999987,
+          "location": [
+            45.24999999999997,
+            45.24999999999997,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 9.500000000000057,
+          "severity": 0.04999999999999427
+        },
+        {
+          "time": 18.499999999999993,
+          "location": [
+            46.24999999999998,
+            46.24999999999998,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 7.500000000000043,
+          "severity": 0.24999999999999578
+        },
+        {
+          "time": 18.9,
+          "location": [
+            47.25,
+            47.25,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 5.5,
+          "severity": 0.44999999999999996
+        },
+        {
+          "time": 19.300000000000004,
+          "location": [
+            48.25000000000001,
+            48.25000000000001,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 3.499999999999986,
+          "severity": 0.6500000000000015
+        },
+        {
+          "time": 19.70000000000001,
+          "location": [
+            49.25000000000003,
+            49.25000000000003,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 1.4999999999999432,
+          "severity": 0.8500000000000056
+        },
+        {
+          "time": 20.700000000000024,
+          "location": [
+            51.750000000000064,
+            51.750000000000064,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 3.500000000000128,
+          "severity": 0.6499999999999873
+        },
+        {
+          "time": 21.10000000000003,
+          "location": [
+            52.75000000000007,
+            52.75000000000007,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 5.500000000000142,
+          "severity": 0.44999999999998574
+        },
+        {
+          "time": 21.500000000000036,
+          "location": [
+            53.750000000000085,
+            53.750000000000085,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 7.5000000000001705,
+          "severity": 0.2499999999999829
+        },
+        {
+          "time": 21.90000000000004,
+          "location": [
+            54.7500000000001,
+            54.7500000000001,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_A",
+          "distance": 9.500000000000199,
+          "severity": 0.04999999999998006
+        }
+      ],
+      "summary": "\u26a0 CONFLICT DETECTED for mission DRONE_PRIMARY\nTotal conflicts: 9\nConflicting with 1 other drone(s):\n\n  \u2022 DRONE_A: 9 conflict(s) between t=18.1s and t=21.9s\n    Min distance: 1.50m, Max severity: 85.0%"
+    }
+  },
+  {
+    "scenario": "near_miss",
+    "primary": {
+      "drone_id": "DRONE_PRIMARY",
+      "waypoints": [
+        {
+          "x": 0,
+          "y": 0,
+          "z": 100
+        },
+        {
+          "x": 100,
+          "y": 0,
+          "z": 100
+        }
+      ],
+      "start_time": 0,
+      "end_time": 20,
+      "total_distance": 100.0
+    },
+    "existing": [
+      {
+        "drone_id": "DRONE_NEAR_MISS",
+        "waypoints": [
+          {
+            "x": 50,
+            "y": -11,
+            "z": 100
+          },
+          {
+            "x": 50,
+            "y": 11,
+            "z": 100
+          }
+        ],
+        "start_time": 0,
+        "end_time": 20,
+        "total_distance": 22.0
+      }
+    ],
+    "result": {
+      "status": "conflict_detected",
+      "num_conflicts": 9,
+      "conflicts": [
+        {
+          "time": 8.099999999999987,
+          "location": [
+            40.499999999999936,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 9.72718355948942,
+          "severity": 0.02728164405105793
+        },
+        {
+          "time": 8.499999999999986,
+          "location": [
+            42.49999999999993,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 7.679355441702195,
+          "severity": 0.23206445582978052
+        },
+        {
+          "time": 8.899999999999984,
+          "location": [
+            44.49999999999992,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 5.63152732391497,
+          "severity": 0.436847267608503
+        },
+        {
+          "time": 9.299999999999983,
+          "location": [
+            46.499999999999915,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 3.5836992061277444,
+          "severity": 0.6416300793872256
+        },
+        {
+          "time": 9.699999999999982,
+          "location": [
+            48.49999999999991,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 1.5358710883405189,
+          "severity": 0.8464128911659481
+        },
+        {
+          "time": 10.699999999999978,
+          "location": [
+            53.49999999999989,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 3.583699206127548,
+          "severity": 0.6416300793872451
+        },
+        {
+          "time": 11.099999999999977,
+          "location": [
+            55.499999999999886,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 5.631527323914773,
+          "severity": 0.43684726760852266
+        },
+        {
+          "time": 11.499999999999975,
+          "location": [
+            57.49999999999987,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 7.679355441701992,
+          "severity": 0.23206445582980084
+        },
+        {
+          "time": 11.899999999999974,
+          "location": [
+            59.499999999999865,
+            0.0,
+            100.0
+          ],
+          "drone1": "DRONE_PRIMARY",
+          "drone2": "DRONE_NEAR_MISS",
+          "distance": 9.727183559489218,
+          "severity": 0.027281644051078247
+        }
+      ],
+      "summary": "\u26a0 CONFLICT DETECTED for mission DRONE_PRIMARY\nTotal conflicts: 9\nConflicting with 1 other drone(s):\n\n  \u2022 DRONE_NEAR_MISS: 9 conflict(s) between t=8.1s and t=11.9s\n    Min distance: 1.54m, Max severity: 84.6%"
+    }
+  }
+]
