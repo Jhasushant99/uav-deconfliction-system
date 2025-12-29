@@ -1,5 +1,31 @@
 # UAV Strategic Deconfliction System
 
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-blue)](https://github.com/Jhasushant99/uav-deconfliction-system)
+[![Documentation](https://img.shields.io/badge/Docs-Available-green)](https://github.com/Jhasushant99/uav-deconfliction-system#readme)
+
+> **📚 All documentation is public and accessible to everyone**
+
+## 📖 Documentation Index
+
+- **[README.md](README.md)** - Setup, installation, and usage guide
+- **[reflection.md](reflection.md)** - Design decisions and scalability analysis
+- **[Source Code](src/)** - Fully documented Python modules
+- **[Tests](test_complete_system.py)** - Comprehensive test suite
+- **[Visualizations](outputs/videos/)** - Generated plots and animations
+
+---
+Full Project Documentation & Source Code:
+https://github.com/Jhasushant99/uav-deconfliction-system
+
+Documentation Included:
+1. Setup & Usage (README): https://github.com/Jhasushant99/uav-deconfliction-system/blob/main/README.md
+2. Design & Scalability (Reflection): https://github.com/Jhasushant99/uav-deconfliction-system/blob/main/reflection.md
+3. Source Code: https://github.com/Jhasushant99/uav-deconfliction-system/tree/main/src
+
+*Repository is public and accessible to everyone.*
+
+# UAV Strategic Deconfliction System
+
 A strategic deconfliction system that verifies whether a drone's planned waypoint mission is safe to execute in shared airspace by checking for conflicts in both space and time.
 
 **Author:** Sushant Shekhar  
